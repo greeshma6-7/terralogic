@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: terralogic-svc
+  namespace: terralogic
+spec:
+  type: NodePort
+  selector:
+    app: terralogic
+  ports:
+    - port: 80
+      targetPort: 8080
+      nodePort: 30030
+

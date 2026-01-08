@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: terralogic
+  namespace: terralogic
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: terralogic
+  template:
+    metadata:
+      labels:
+        app: terralogic
+    spec:
+      containers:
+      - name: terralogic
+        image: greeshma258/teralogic:v1
+        ports:
+        - containerPort: 8080
+
